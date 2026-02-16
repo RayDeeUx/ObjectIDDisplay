@@ -1,4 +1,6 @@
 # ObjectIDDisplay Changelog
+## v1.0.7
+- Port to GD 2.2081.
 ## v1.0.6
 - Experimental iOS support.
 ## v1.0.5
