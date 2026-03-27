@@ -1,7 +1,7 @@
+#include <Geode/modify/CreateMenuItem.hpp>
 #include <Geode/modify/EditLevelLayer.hpp>
 #include <Geode/modify/PlayLayer.hpp>
 #include <Geode/modify/MenuLayer.hpp>
-#include <Geode/modify/EditorUI.hpp>
 #include "Manager.hpp"
 
 #define getBool getSettingValue<bool>
@@ -52,9 +52,9 @@ class $modify(MyEditLevelLayer, EditLevelLayer) {
 	}
 };
 
-class $modify(MyEditorUI, EditorUI) {
+class $modify(MyCreateMenuItem, CreateMenuItem) {
 	static void onModify(auto& self) {
-		(void) self.setHookPriority("EditorUI::getCreateBtn", -2123456789);
+		(void) self.setHookPriority("CreateMenuItem::init", -3999);
 	}
 	CCLabelBMFont* makeLabel(int id) {
 		auto fields = Manager::getSharedInstance();
@@ -71,17 +71,20 @@ class $modify(MyEditorUI, EditorUI) {
 		label->setID(nodeID);
 		return label;
 	}
-	CreateMenuItem* getCreateBtn(int id, int bg) {
+	bool init(cocos2d::CCNode* normal, cocos2d::CCNode* selected, cocos2d::CCObject* target, cocos2d::SEL_MenuHandler selector) {
+		if (!CreateMenuItem::init(normal, selected, target, selector)) return false;
+
 		auto fields = Manager::getSharedInstance();
-		const auto result = EditorUI::getCreateBtn(id, bg);
-		if (!fields->m_enabled) return result;
-		CCLabelBMFont* label = makeLabel(id);
+		if (!fields->m_enabled || this->m_objectID < 1) return true;
+
+		CCLabelBMFont* label = makeLabel(this->m_objectID);
 		float padding = fields->m_padding;
 		padding /= 2.f;
 		label->setPosition({33 - padding, 6 + padding});
 		label->setZOrder(1);
-		result->addChild(label);
-		result->updateLayout();
-		return result;
+		this->addChild(label);
+		if (this->getLayout()) this->updateLayout();
+
+		return true;
 	}
 };
