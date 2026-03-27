@@ -14,5 +14,5 @@ namespace ObjectIDDisplay {
 			AddObjectIDLabelEvent().send(button);
 			return Ok();
 		}
-	}
-};
+	};
+}

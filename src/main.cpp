@@ -111,6 +111,6 @@ $on_mod(Loaded) {
 		actuallyAddTheLabel(buttonWithGameObject, makeLabel(buttonWithGameObject->m_objectID));
 
 		return ListenerResult::Propagate;
-	}
+	});
 	listener.leak();
 }
