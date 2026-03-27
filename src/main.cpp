@@ -108,7 +108,7 @@ $on_mod(Loaded) {
 			return ListenerResult::Propagate;
 		}
 
-		actuallyAddTheLabel(buttonWithGameObject, makeLabel(id));
+		actuallyAddTheLabel(buttonWithGameObject, makeLabel(buttonWithGameObject->m_objectID));
 
 		return ListenerResult::Propagate;
 	}
