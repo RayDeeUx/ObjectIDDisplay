@@ -71,19 +71,19 @@ class $modify(MyCreateMenuItem, CreateMenuItem) {
 		label->setID(nodeID);
 		return label;
 	}
-	bool init(cocos2d::CCNode* normal, cocos2d::CCNode* selected, cocos2d::CCObject* target, cocos2d::SEL_MenuHandler selector) {
-		if (!CreateMenuItem::init(normal, selected, target, selector)) return false;
+	static CreateMenuItem* create(cocos2d::CCNode* normal, cocos2d::CCNode* selected, cocos2d::CCObject* target, cocos2d::SEL_MenuHandler selector) {
+		CreateMenuItem* result = CreateMenuItem::create(normal, selected, target, selector);
 
 		auto fields = Manager::getSharedInstance();
-		if (!fields->m_enabled || this->m_objectID < 1) return true;
+		if (!result || !fields->m_enabled || result->m_objectID < 1) return true;
 
-		CCLabelBMFont* label = makeLabel(this->m_objectID);
+		CCLabelBMFont* label = makeLabel(result->m_objectID);
 		float padding = fields->m_padding;
 		padding /= 2.f;
 		label->setPosition({33 - padding, 6 + padding});
 		label->setZOrder(1);
-		this->addChild(label);
-		if (this->getLayout()) this->updateLayout();
+		result->addChild(label);
+		if (result->getLayout()) result->updateLayout();
 
 		return true;
 	}
