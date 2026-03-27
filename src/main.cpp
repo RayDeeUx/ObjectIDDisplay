@@ -56,7 +56,7 @@ class $modify(MyCreateMenuItem, CreateMenuItem) {
 	static void onModify(auto& self) {
 		(void) self.setHookPriority("CreateMenuItem::init", -3999);
 	}
-	CCLabelBMFont* makeLabel(int id) {
+	static CCLabelBMFont* makeLabel(int id) {
 		auto fields = Manager::getSharedInstance();
 		const auto label = CCLabelBMFont::create(fmt::format("{}", id).c_str(), fields->m_fontFile.c_str());
 		const auto nodeID = fmt::format("{}/objectID-{}-stacksize", Mod::get()->getID(), id);
@@ -77,7 +77,7 @@ class $modify(MyCreateMenuItem, CreateMenuItem) {
 		auto fields = Manager::getSharedInstance();
 		if (!result || !fields->m_enabled || result->m_objectID < 1) return result;
 
-		CCLabelBMFont* label = makeLabel(result->m_objectID);
+		CCLabelBMFont* label = MyCreateMenuItem::makeLabel(result->m_objectID);
 		float padding = fields->m_padding;
 		padding /= 2.f;
 		label->setPosition({33 - padding, 6 + padding});
