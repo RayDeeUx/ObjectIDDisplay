@@ -75,7 +75,7 @@ class $modify(MyCreateMenuItem, CreateMenuItem) {
 		CreateMenuItem* result = CreateMenuItem::create(normal, selected, target, selector);
 
 		auto fields = Manager::getSharedInstance();
-		if (!result || !fields->m_enabled || result->m_objectID < 1) return true;
+		if (!result || !fields->m_enabled || result->m_objectID < 1) return result;
 
 		CCLabelBMFont* label = makeLabel(result->m_objectID);
 		float padding = fields->m_padding;
@@ -85,6 +85,6 @@ class $modify(MyCreateMenuItem, CreateMenuItem) {
 		result->addChild(label);
 		if (result->getLayout()) result->updateLayout();
 
-		return true;
+		return result;
 	}
 };
