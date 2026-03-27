@@ -8,10 +8,15 @@
 	},
 	"id": "raydeeux.gameobjectidstacksize",
 	"name": "ObjectIDDisplay",
-	"version": "v1.0.8",
+	"version": "v1.0.9",
 	"developer": "RayDeeUx",
 	"description": "Show an object's ID in the level editor in its lower right corner.",
 	"repository": "https://github.com/RayDeeUx/ObjectIDDisplay",
+	"api": {
+		"include": [
+			"include/*.hpp"
+		]
+	},
 	"settings": {
 		"enabled": {
 			"name": "Enabled",
@@ -87,11 +92,6 @@
 				255
 			]
 		}
-	},
-	"api": {
-		"include": [
-			"include/*.hpp"
-		]
 	},
 	"issues": {
 		"url": "https://discord.com/channels/911701438269386882/1205523212444639292",

@@ -1,4 +1,6 @@
 # ObjectIDDisplay Changelog
+## v1.0.9
+- Added an API.
 ## v1.0.7 and v1.0.8
 - Port to GD 2.2081.
 ## v1.0.6
