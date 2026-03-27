@@ -75,15 +75,17 @@ class $modify(MyCreateMenuItem, CreateMenuItem) {
 		CreateMenuItem* result = CreateMenuItem::create(normal, selected, target, selector);
 
 		auto fields = Manager::getSharedInstance();
-		if (!result || !fields->m_enabled || result->m_objectID < 1) return result;
+		if (!result || !fields->m_enabled) return result;
 
-		CCLabelBMFont* label = MyCreateMenuItem::makeLabel(result->m_objectID);
-		float padding = fields->m_padding;
-		padding /= 2.f;
-		label->setPosition({33 - padding, 6 + padding});
-		label->setZOrder(1);
-		result->addChild(label);
-		if (result->getLayout()) result->updateLayout();
+		Loader::get()->queueInMainThread([fields, frums = geode::Ref(result)](){
+			if (frums->m_objectID < 1) return;
+			CCLabelBMFont* label = MyCreateMenuItem::makeLabel(frums->m_objectID);
+			float padding = fields->m_padding;
+			padding /= 2.f;
+			label->setPosition({33 - padding, 6 + padding});
+			label->setZOrder(1);
+			frums->addChild(label);
+		});
 
 		return result;
 	}
