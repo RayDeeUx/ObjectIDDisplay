@@ -1,14 +1,14 @@
 {
-	"geode": "5.0.0-beta.2",
+	"geode": "5.3.0",
 	"gd": {
-		"win": "2.2074",
-		"mac": "2.2074",
-		"ios": "2.2074",
-		"android": "2.2074"
+		"win": "2.2081",
+		"mac": "2.2081",
+		"ios": "2.2081",
+		"android": "2.2081"
 	},
 	"id": "raydeeux.gameobjectidstacksize",
 	"name": "ObjectIDDisplay",
-	"version": "v1.0.7",
+	"version": "v1.0.8",
 	"developer": "RayDeeUx",
 	"description": "Show an object's ID in the level editor in its lower right corner.",
 	"repository": "https://github.com/RayDeeUx/ObjectIDDisplay",
