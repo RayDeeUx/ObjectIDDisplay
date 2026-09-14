@@ -32,8 +32,8 @@ void updateSettings(Manager* fields = Manager::getSharedInstance(), const Mod* m
 
 CCLabelBMFont* makeLabel(int id) {
 	auto fields = Manager::getSharedInstance();
-	const auto label = CCLabelBMFont::create(fmt::format("{}", id).c_str(), fields->m_fontFile.c_str());
-	const auto nodeID = fmt::format("{}/objectID-{}-stacksize", Mod::get()->getID(), id);
+	const auto label = CCLabelBMFont::create(geode::utils::numToString(id).c_str(), fields->m_fontFile.c_str());
+	const auto nodeID = fmt::format("objectID-{}-stacksize"_spr, id);
 	const auto [r, g, b, a] = fields->m_color;
 	if (fields->m_readableFont && fields->m_font == -2) label->setBlendFunc({GL_ONE_MINUS_DST_COLOR, GL_ONE_MINUS_SRC_ALPHA});
 	label->setAlignment(kCCTextAlignmentRight);
@@ -55,13 +55,9 @@ void actuallyAddTheLabel(CreateMenuItem* result, CCLabelBMFont* label) {
 	result->addChild(label);
 }
 
-class $modify(MyMenuLayer, MenuLayer) {
-	bool init() {
-		if (!MenuLayer::init()) return false;
-		updateSettings();
-		return true;
-	}
-};
+$on_game(Loaded) {
+	updateSettings();
+}
 
 class $modify(MyPlayLayer, PlayLayer) {
 	void setupHasCompleted() {
@@ -80,7 +76,7 @@ class $modify(MyEditLevelLayer, EditLevelLayer) {
 
 class $modify(MyEditorUI, EditorUI) {
 	static void onModify(auto& self) {
-		(void) self.setHookPriority("EditorUI::getCreateBtn", -2123456789);
+		(void) self.setHookPriority("EditorUI::getCreateBtn", -3999);
 	}
 	CreateMenuItem* getCreateBtn(int id, int bg) {
 		auto fields = Manager::getSharedInstance();

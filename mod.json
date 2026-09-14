@@ -1,5 +1,5 @@
 {
-	"geode": "5.3.0",
+	"geode": "5.10.1",
 	"gd": {
 		"win": "2.2081",
 		"mac": "2.2081",
@@ -8,10 +8,10 @@
 	},
 	"id": "raydeeux.gameobjectidstacksize",
 	"name": "ObjectIDDisplay",
-	"version": "v1.0.9",
+	"version": "v1.0.10",
 	"developer": "RayDeeUx",
 	"description": "Show an object's ID in the level editor in its lower right corner.",
-	"repository": "https://github.com/RayDeeUx/ObjectIDDisplay",
+	"repository": "https://codeberg.org/RayDeeUx/ObjectIDDisplay",
 	"api": {
 		"include": [
 			"include/*.hpp"
